@@ -1,0 +1,108 @@
+/* FaBLife App Styles - Tailwind est centralisé dans le hub */
+
+/* Conteneur principal - hauteur complète sans scroll */
+.app-container.app-fablife {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0f0f0f;
+}
+
+/* Désactiver le menu contextuel sur toute l'app */
+.app-container.app-fablife * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Désactiver spécifiquement le menu contextuel */
+.app-container.app-fablife,
+.app-container.app-fablife html {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Empêcher le menu contextuel sur tous les éléments */
+.app-container.app-fablife *:not(input):not(textarea) {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Layout principal avec 2 joueurs */
+.life-counter-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.players-container {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* Joueur (haut et bas) */
+.player-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  padding: 1rem;
+  background-color: #0f0f0f;
+  min-width: 0;
+}
+
+.player-block.player1 {
+  border-bottom: 1px solid #404040;
+}
+
+/* Menu central */
+.central-menu {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #1a1a1a;
+  border-top: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  z-index: 10;
+  min-height: 60px;
+}
+
+/* Barre de progression */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background-color: #262626;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b35, #ff8f65);
+  transition: width 0.3s ease-out;
+  border-radius: 2px;
+}
