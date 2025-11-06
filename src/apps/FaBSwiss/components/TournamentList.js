@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { TournamentService, DataService } from '../services/database';
+import { TournamentService } from '../services/database';
 import { createTournament, TOURNAMENT_STATUS } from '../models/types';
 
 const TournamentList = () => {
@@ -78,15 +78,15 @@ const TournamentList = () => {
   const getStatusClass = (status) => {
     switch (status) {
       case TOURNAMENT_STATUS.SETUP:
-        return 'status-setup';
+        return 'setup';
       case TOURNAMENT_STATUS.SWISS_ROUNDS:
-        return 'status-swiss';
+        return 'swiss';
       case TOURNAMENT_STATUS.TOP_CUT:
-        return 'status-topcut';
+        return 'topcut';
       case TOURNAMENT_STATUS.FINISHED:
-        return 'status-finished';
+        return 'finished';
       default:
-        return 'status-setup';
+        return 'setup';
     }
   };
 
@@ -97,7 +97,7 @@ const TournamentList = () => {
   return (
     <div>
       <div className="flex-between mb-3">
-        <h2>Mes Tournois Flesh and Blood</h2>
+        <h2>Tournois</h2>
       </div>
 
       {error && (
@@ -187,52 +187,61 @@ const TournamentList = () => {
           <p>Créez votre premier tournoi pour commencer !</p>
         </div>
       ) : (
-        <div className="grid grid-2">
+        <div className="grid-1">
           {tournaments.map(tournament => (
-            <div key={tournament.id} className="card">
-              <div className="card-header">
-                <div className="flex-between">
-                  <h3 className="card-title">{tournament.name}</h3>
-                  <span className={`status-badge ${getStatusClass(tournament.status)}`}>
-                    {getStatusText(tournament.status)}
+            <Link 
+              key={tournament.id}
+              to={`/tournament/${tournament.id}`}
+              style={{ textDecoration: 'none', color: 'inherit' }}
+            >
+              <div className="tournament-card">
+                <h3 className="tournament-card-title">{tournament.name}</h3>
+                
+                <div className="tournament-card-meta">
+                  <span>👥 {tournament.players?.length || 0} joueurs</span>
+                  <span>
+                    <span className={`tournament-card-status ${getStatusClass(tournament.status)}`}>
+                      {getStatusText(tournament.status)}
+                    </span>
                   </span>
                 </div>
-              </div>
-              
-              <div className="mb-2">
-                <p><strong>Créé le:</strong> {new Date(tournament.createdAt).toLocaleDateString('fr-FR')}</p>
-                <p><strong>Dernière modification:</strong> {new Date(tournament.updatedAt).toLocaleDateString('fr-FR')}</p>
-              </div>
 
-              <div className="flex gap-2">
-                <Link 
-                  to={`/tournament/${tournament.id}`}
-                  className="btn btn-primary"
-                >
-                  Ouvrir
-                </Link>
-                <Link 
-                  to={`/tournament/${tournament.id}/players`}
-                  className="btn btn-secondary"
-                >
-                  Joueurs
-                </Link>
-                <button
-                  className="btn btn-warning btn-small"
-                  onClick={() => DataService.exportTournament(tournament.id)}
-                  title="Exporter le tournoi"
-                >
-                  📥
-                </button>
-                <button
-                  className="btn btn-danger btn-small"
-                  onClick={() => handleDeleteTournament(tournament.id)}
-                  title="Supprimer le tournoi"
-                >
-                  🗑️
-                </button>
+                <div className="tournament-card-actions">
+                  <button
+                    className="btn-archive"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      /* Archiver */
+                    }}
+                    title="Archiver le tournoi"
+                    style={{
+                      backgroundColor: 'transparent',
+                      color: '#F59E0B',
+                      border: '1px solid #F59E0B'
+                    }}
+                  >
+                    📦 Archiver
+                  </button>
+                  <button
+                    className="btn-delete"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleDeleteTournament(tournament.id);
+                    }}
+                    title="Supprimer le tournoi"
+                    style={{
+                      backgroundColor: 'transparent',
+                      color: '#ef4444',
+                      border: '1px solid #ef4444'
+                    }}
+                  >
+                    🗑️ Supprimer
+                  </button>
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       )}

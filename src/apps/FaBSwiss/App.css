@@ -13,6 +13,7 @@
   --fab-primary: #B91C1C;
   --fab-primary-light: #DC2626;
   --fab-dark: #0F172A;
+  --fab-card-bg: #fff2;
   --spacing-xs: 0.5rem;
   --spacing-sm: 0.75rem;
   --spacing-md: 1rem;
@@ -25,6 +26,10 @@ html, body {
   padding: 0;
 }
 
+h1, h2, h3 {
+  margin: 0 0 var(--spacing-md) 0;
+}
+
 .app-container.app-fabswiss {
   display: flex;
   flex-direction: column;
@@ -34,17 +39,6 @@ html, body {
   background-color: #0F172A;
   color: #ffffff;
   position: relative;
-}
-
-.main-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  overflow-x: hidden;
-  background-color: #0F172A;
-  padding: var(--spacing-md);
-  padding-bottom: calc(var(--fab-bottom-nav-height) + var(--spacing-lg));
 }
 
 /* ===== HEADER ===== */
@@ -149,8 +143,8 @@ html, body {
 
 .fab-container {
   position: fixed;
-  bottom: calc(var(--fab-bottom-nav-height) + var(--fab-fab-size) / 2);
-  left: 50%;
+  bottom: calc(var(--fab-bottom-nav-height) / 2);
+  left: 51%;
   transform: translateX(-50%);
   z-index: 70;
   display: flex;
@@ -324,7 +318,7 @@ html, body {
 
 /* ===== CARDS ===== */
 .card {
-  background-color: #1a1a1a;
+  background-color: #fff2;
   border: 1px solid #404040;
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.6);
@@ -342,7 +336,7 @@ html, body {
 .card-header {
   padding: var(--spacing-lg);
   border-bottom: 1px solid #404040;
-  background-color: #262626;
+  background-color: #1a1a1a;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -364,12 +358,116 @@ html, body {
   margin-top: var(--spacing-md);
 }
 
+/* ===== TOURNAMENT CARD ===== */
+.tournament-card {
+  background-color: var(--fab-card-bg);
+  border: 1px solid #404040;
+  border-radius: 12px;
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  color: #ffffff;
+}
+
+.tournament-card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 var(--spacing-md) 0;
+  color: #ffffff;
+}
+
+.tournament-card-meta {
+  font-size: 0.875rem;
+  color: #a3a3a3;
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.tournament-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tournament-card-status {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tournament-card-status.setup {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+.tournament-card-status.swiss {
+  background-color: #8b5cf6;
+  color: #ffffff;
+}
+
+.tournament-card-status.topcut {
+  background-color: #ec4899;
+  color: #ffffff;
+}
+
+.tournament-card-status.finished {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+.tournament-card-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.tournament-card-actions button {
+  flex: 1;
+  padding: 0.5rem var(--spacing-md);
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease-out;
+  min-height: 40px;
+}
+
+.tournament-card-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.btn-archive:hover {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+.btn-delete:hover {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--fab-dark);
+  padding: var(--spacing-lg);
+  padding-bottom: calc(var(--fab-bottom-nav-height) + var(--spacing-lg));
+}
+
 /* ===== FORMS ===== */
 .form-group {
   margin-bottom: var(--spacing-lg);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
 }
 
 .form-label {
@@ -379,11 +477,12 @@ html, body {
   color: #ffffff;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-sm);
 }
 
 .form-control {
   width: 100%;
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
   border: 1px solid #404040;
   border-radius: 8px;
   background-color: #1a1a1a;
@@ -550,6 +649,12 @@ html, body {
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.grid-1 {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 1rem;
 }
 

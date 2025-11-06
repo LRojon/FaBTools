@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 
 // Composants
-import Header from './components/Header';
 import BottomNavigation from './components/BottomNavigation';
 import FloatingActionButton from './components/FloatingActionButton';
 import TournamentList from './components/TournamentList';
@@ -18,7 +17,6 @@ function App() {
   return (
     <Router>
       <div style={{ backgroundColor: '#0F172A', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-        <Header />
         <main className="main-content">
           <Routes>
             <Route path="/" element={<TournamentList />} />
